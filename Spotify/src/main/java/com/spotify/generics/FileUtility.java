@@ -19,18 +19,18 @@ package com.spotify.generics;
 		}
 		
 		public String readExcelData(String sheetName , int rowIndex , int columnIndex) throws EncryptedDocumentException, IOException {
-			FileInputStream fis = new FileInputStream("./src/test/resources/testscriptc.xlsx");
+			FileInputStream fis = new FileInputStream("./src/test/resources/testscripts.xlsx");
 			Workbook wb = WorkbookFactory.create(fis);
 			String value = wb.getSheet(sheetName).getRow(rowIndex).getCell(columnIndex).getStringCellValue();
 			return value;		
 		}
 		
 		public void writeExcelData(String sheetName , int rowIndex , int columnIndex , String CellValue) throws EncryptedDocumentException, IOException {
-			FileInputStream fis = new FileInputStream("./src/test/resources/testscriptc.xlsx");
+			FileInputStream fis = new FileInputStream("./src/test/resources/testscripts.xlsx");
 		    Workbook wb = WorkbookFactory.create(fis);
 			wb.getSheet(sheetName).getRow(rowIndex).createCell(columnIndex).setCellValue(CellValue);
 			
-			FileOutputStream fos = new FileOutputStream("./src/test/resources/testscriptc.xlsx");
+			FileOutputStream fos = new FileOutputStream("./src/test/resources/testscripts.xlsx");
 			wb.write(fos);
 			wb.close();
 			
